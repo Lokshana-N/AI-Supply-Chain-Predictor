@@ -31,7 +31,9 @@ page = st.sidebar.radio(
         "Executive Dashboard",
         "Inventory Intelligence",
         "Supplier Intelligence",
-        "Logistics Intelligence"
+        "Logistics Intelligence",
+        "Risk Predictor",
+        "AI Assistant"
     ]
 )
 
@@ -198,3 +200,80 @@ elif page == "Logistics Intelligence":
         lead_fig,
         use_container_width=True
     )
+    # ===================================
+# RISK PREDICTOR
+# ===================================
+
+elif page == "Risk Predictor":
+
+    st.title("⚠️ Risk Predictor")
+
+    inventory = st.number_input(
+        "Inventory Level",
+        value=500.0
+    )
+
+    lead_time = st.number_input(
+        "Lead Time Days",
+        value=10.0
+    )
+
+    reliability = st.slider(
+        "Supplier Reliability",
+        0.0,
+        1.0,
+        0.5
+    )
+
+    delay = st.slider(
+        "Delay Probability",
+        0.0,
+        1.0,
+        0.5
+    )
+
+    if st.button("Predict Risk"):
+
+        if delay > 0.7:
+            risk = "High Risk"
+
+        elif delay > 0.4:
+            risk = "Moderate Risk"
+
+        else:
+            risk = "Low Risk"
+
+        st.success(
+            f"Predicted Risk: {risk}"
+        )
+        # ===================================
+# AI ASSISTANT
+# ===================================
+
+elif page == "AI Assistant":
+
+    from ai_suggest import get_ai_advice
+
+    st.title("🤖 AI Supply Chain Assistant")
+
+    question = st.text_area(
+        "Ask a Supply Chain Question"
+    )
+
+    if st.button("Generate Advice"):
+
+        if question.strip():
+
+            with st.spinner(
+                "Generating AI Recommendation..."
+            ):
+
+                answer = get_ai_advice(question)
+
+                st.success(answer)
+
+        else:
+
+            st.warning(
+                "Please enter a question."
+            )
