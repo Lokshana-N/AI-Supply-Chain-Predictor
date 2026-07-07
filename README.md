@@ -36,3 +36,11 @@ Accuracy: 100%
 python src/preprocess.py
 python src/model.py
 streamlit run src/dashboard.py
+## Train Model
+
+python src/model.py
+
+This generates:
+
+- models/risk_model.pkl
+- models/features.pkl
